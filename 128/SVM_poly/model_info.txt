@@ -1,0 +1,3 @@
+Classifier name: SVM_poly
+Best Parameters: {'C': 10, 'gamma': 'scale'}
+Accuracy: 0.9407, Precision: 0.9439

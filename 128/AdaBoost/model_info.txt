@@ -1,0 +1,3 @@
+Classifier name: AdaBoost
+Best Parameters: {'learning_rate': 0.05, 'n_estimators': 50}
+Accuracy: 0.3976, Precision: 0.3607

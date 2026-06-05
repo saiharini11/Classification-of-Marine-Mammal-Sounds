@@ -1,0 +1,3 @@
+Classifier name: LogisticRegression
+Best Parameters: {'C': 10.0}
+Accuracy: 0.9199, Precision: 0.9218

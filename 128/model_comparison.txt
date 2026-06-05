@@ -1,0 +1,13 @@
+Classifier: SVM_linear | Accuracy: 0.9377 | Precision: 0.9406
+Classifier: SVM_poly | Accuracy: 0.9407 | Precision: 0.9439
+Classifier: SVM_rbf | Accuracy: 0.9496 | Precision: 0.9523
+Classifier: SVM_sigmoid | Accuracy: 0.8665 | Precision: 0.8735
+Classifier: RandomForest | Accuracy: 0.9243 | Precision: 0.9247
+Classifier: GradientBoosting | Accuracy: 0.8680 | Precision: 0.8713
+Classifier: AdaBoost | Accuracy: 0.3976 | Precision: 0.3607
+Classifier: Bagging | Accuracy: 0.9154 | Precision: 0.9167
+Classifier: LogisticRegression | Accuracy: 0.9199 | Precision: 0.9218
+Classifier: DecisionTree | Accuracy: 0.7834 | Precision: 0.7883
+Classifier: KNN | Accuracy: 0.9347 | Precision: 0.9337
+Classifier: NaiveBayes | Accuracy: 0.7656 | Precision: 0.8123
+Classifier: XGBoost | Accuracy: 0.9095 | Precision: 0.9121
