@@ -1,0 +1,53 @@
+Description:
+Feature extraction : Melspectrogram
+Dimension reduction : Using sequential models RNN (LSTM autoencoder)
+
+Input : Melspectrogram of dimension : 469*128  (469 timeframes, 128 mel bands)
+
+Encoder:
+Compresses the input Mel spectrogram (469×128) into a 64-dimensional latent vector
+1.LSTM(256) -  Outputs a sequence of hidden states (shape: (469, 256))
+2.LSTM(128) - Outputs only the last hidden state (shape: (128,))
+3.Dense(latent_dim=64)   -- Encoded to 64 dimensional vector
+
+Decoder:
+reconstructs the original sequence from this latent vector
+1.RepeatVector - Takes the 64-dim latent vector and repeats it 469 times. Shape (469, 64)
+2.LSTM layers - Shape :(469, 256)
+3.TimeDistributed(Dense(128)):
+Applies a Dense layer to each time step independently.
+Final output shape: (469, 128) — same as the original input.
+
+
+
+
+LSTM auto encoder:
+
+latent_dim = 32  
+  # Bottleneck size (adjust based on complexity)
+timesteps, features = normalized_data.shape[1], normalized_data.shape[2]
+
+# ---- Encoder ----
+encoder_inputs = Input(shape=(timesteps, features))
+x = LSTM(256, return_sequences=True, activation='tanh')(encoder_inputs)
+x = LSTM(128, return_sequences=False, activation='tanh')(x)
+latent_vector = Dense(latent_dim, activation='linear')(x)
+
+# ---- Decoder ----
+decoder_input = RepeatVector(timesteps)(latent_vector)
+x = LSTM(128, return_sequences=True, activation='tanh')(decoder_input)
+x = LSTM(256, return_sequences=True, activation='tanh')(x)
+decoder_outputs = TimeDistributed(Dense(features))(x)
+
+# ---- Autoencoder ----
+autoencoder = Model(encoder_inputs, decoder_outputs)
+encoder = Model(encoder_inputs, latent_vector)
+
+# ---- Compile ----
+autoencoder.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
+                   loss='mse')
+
+
+
+
+
